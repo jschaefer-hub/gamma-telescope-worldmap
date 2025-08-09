@@ -48,19 +48,26 @@ TELESCOPES = {
     "CANGAROO": (-31.059, 136.805, "Past", 180),
     "CAT": (42.500, 1.500, "Past", 0),
     "HEGRA": (28.7624, -17.8922, "Past", 90),
-    "MACE": (32.7797, 78.9644, "Current", 270),
-    "TACTIC": (24.5925, 72.7156, "Current", 180),
+    "MACE": (32.7797, 78.9644, "Current", 300),
+    "TACTIC": (24.5925, 72.7156, "Current", 160),
     "GT-48": (44.957813, 34.109547, "Past", 310),
     "ASTRI Mini-Array": (28.300, -16.510, "Future", 240),
+    "LHAASO": (28.931171, 99.798431, "Current", 280),
+    "TibetAS-gamma": (30.11, 90.53, "Current", 180),
+    "ALPACA": ( -16.35, -68.13, "Current", 80),
 }
 
 # ---------------------------------
 # Main
 # ---------------------------------
 
-# Basic map setup
-proj = ccrs.PlateCarree()
-fig, ax = plt.subplots(figsize=(20, 10), subplot_kw={"projection": proj})
+# Basic map setup (you can change the projection if you like)
+MAP_CRS = ccrs.Robinson()
+
+# Setup for provided coordinates (lat/lon)
+DATA_CRS = ccrs.PlateCarree()
+
+fig, ax = plt.subplots(figsize=(20, 10), subplot_kw={"projection": MAP_CRS})
 
 # Pretty things up a bit
 ax.set_global()
@@ -89,7 +96,7 @@ for name, (lat, lon, status, angle) in TELESCOPES.items():
         edgecolors="white",
         s=100,
         alpha=0.95,
-        transform=proj,
+        transform=DATA_CRS,
         zorder=5,
     )
 
@@ -104,9 +111,9 @@ for name, (lat, lon, status, angle) in TELESCOPES.items():
     ax.annotate(
         name,
         xy=(lon, lat), # location of the telescope
-        xycoords=proj,
+        xycoords=DATA_CRS,
         xytext=(tx, ty), # initial label position
-        textcoords=proj,
+        textcoords=DATA_CRS,
         fontsize=11,
         fontweight="bold",
         color="white",
