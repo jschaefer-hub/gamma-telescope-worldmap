@@ -42,7 +42,7 @@ TELESCOPES = {
     "CTA-South": (-24.6270, -70.4040, "Future", 90),
     "CTA-North": (28.7624, -17.8922, "Future", 120),
     "SWGO": (-23.0, -67.75, "Future", 315),
-    "HAWC": (18.9956, -97.3086, "Current", 0),
+    "HAWC": (18.9956, -97.3086, "Current", 140),
     "Whipple": (31.6750, -110.9525, "Past", 90),
     "Durham Mark VI": (-30.317, 149.553, "Past", 330),
     "CANGAROO": (-31.059, 136.805, "Past", 180),
