@@ -157,12 +157,12 @@ ax.legend(
     loc="center left",
     fontsize=12,
 )
-
-ax.set_title(
-    "Locations of Ground-Based Gamma-Ray Telescopes",
-    fontsize=20,
-    pad=20,
-)
+# You can comment in if you want the title
+# ax.set_title(
+#     "Locations of Ground-Based Gamma-Ray Telescopes",
+#     fontsize=20,
+#     pad=20,
+# )
 
 # Save first (layout already finalized), then show
 plt.tight_layout()
